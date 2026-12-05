@@ -1,0 +1,332 @@
+{
+  "starter-01": {
+    "sha256": "40a13d636648b5e317d587553c7a0822a51a318e5c051f2c92a8b057fad8ae8a",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1654,
+      872
+    ]
+  },
+  "starter-02": {
+    "sha256": "131e0723e6e51644430e2a7af622f8d1cc48ea97228de30e49985ad619abd8ac",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1617,
+      835
+    ]
+  },
+  "starter-03": {
+    "sha256": "405c5b53a57fcc68e99b4ee1c3b6aa57db55daab1505d93418168917047f1105",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1672,
+      826
+    ]
+  },
+  "starter-04": {
+    "sha256": "650e9d1823a46339d95a6392e9a99bc8be9cfdcad376bcb81b786be27b2bb4b7",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1561,
+      874
+    ]
+  },
+  "starter-05": {
+    "sha256": "992218a7e1af1cd337788e2b8e89dcb8f793fa9d5b0b1c697859b7ff240886c6",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1370,
+      527
+    ]
+  },
+  "starter-06": {
+    "sha256": "19b96251c3575451fa349f208236389764dcd702d55076c13767b0c0fa650195",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1707,
+      868
+    ]
+  },
+  "starter-07": {
+    "sha256": "6ebaadf76e0344d650149a17431f7395ca1888a3b99aa2c04e583fa7d522f70f",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1636,
+      630
+    ]
+  },
+  "starter-08": {
+    "sha256": "2f7bb7ad4af196d2a8ce4bbfa46c870828e17600198e25fc67fae3f52b053242",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1727,
+      787
+    ]
+  },
+  "starter-09": {
+    "sha256": "eb4288124fa8900c020a216b5a962de8b6563a86e0cce202831499ac367c77ab",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1748,
+      777
+    ]
+  },
+  "starter-10": {
+    "sha256": "d4c295c91deb8aa8fc3dca9bde1e1a41e7d496e8946705426b9bd15f0a55824d",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1740,
+      766
+    ]
+  },
+  "wild-01": {
+    "sha256": "d76d6cdc57b12a46956f78c343816bbccb9f967e871f2fc669d6eb99970b6cff",
+    "original": [
+      1860,
+      845
+    ],
+    "sprite": [
+      1766,
+      679
+    ]
+  },
+  "wild-02": {
+    "sha256": "e36e538571c9b13425966df62ade749636e53d20d5e05f59943e011e4f3f841f",
+    "original": [
+      1817,
+      866
+    ],
+    "sprite": [
+      1808,
+      856
+    ]
+  },
+  "wild-03": {
+    "sha256": "8c141ba51649331c41c47c8a732577cadf218e1ed5142913f6d0b80a734026d8",
+    "original": [
+      1817,
+      866
+    ],
+    "sprite": [
+      1782,
+      828
+    ]
+  },
+  "wild-04": {
+    "sha256": "25fa3f5b118913511cc11eb15d6d0fd306a3807edf0cb450f53fe9a19e6ff51f",
+    "original": [
+      1817,
+      866
+    ],
+    "sprite": [
+      1745,
+      828
+    ]
+  },
+  "wild-05": {
+    "sha256": "5fc10845d395fe8bc3eb0f93442dac049aa68a6fa8df4deca9f989253e5729b4",
+    "original": [
+      1817,
+      866
+    ],
+    "sprite": [
+      1767,
+      838
+    ]
+  },
+  "wild-06": {
+    "sha256": "72f08628bca74d90a2fe37a825838489f9aba3a3c2e7ee82949d7f4b0f84b963",
+    "original": [
+      1862,
+      845
+    ],
+    "sprite": [
+      1822,
+      752
+    ]
+  },
+  "wild-07": {
+    "sha256": "d5135dcc50fc498948e59fb924cab0ffdbbe303298ce53a8165ebc758abb740e",
+    "original": [
+      1817,
+      866
+    ],
+    "sprite": [
+      1749,
+      777
+    ]
+  },
+  "wild-08": {
+    "sha256": "379f51033da35997ff2a1ff94adbaf32b9fe138524cebe94105fe97e1dcb8ff2",
+    "original": [
+      1815,
+      866
+    ],
+    "sprite": [
+      1726,
+      765
+    ]
+  },
+  "wild-09": {
+    "sha256": "55f754a84bdf582072a750b71ac07dcc46af7eeeabf1c7d593e46745ecc72369",
+    "original": [
+      1815,
+      866
+    ],
+    "sprite": [
+      1747,
+      812
+    ]
+  },
+  "wild-10": {
+    "sha256": "9e82ba909a03907810ed20853f40e19bd19b80432232a94af83b0e71cb15eb74",
+    "original": [
+      1817,
+      866
+    ],
+    "sprite": [
+      1787,
+      789
+    ]
+  },
+  "wild-11": {
+    "sha256": "aba73e7bdcd56d3bb114d611272cef89a40fb3da8e2ea2e45ee4ad7c0f364f5b",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1735,
+      698
+    ]
+  },
+  "wild-12": {
+    "sha256": "68b279f377af4aeb5a25e81d18a54c737d72962610d3f0c80438dc4b422be7a1",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1736,
+      735
+    ]
+  },
+  "wild-13": {
+    "sha256": "e531fd4b6df33ca102b66d61689548311ccd70ac40aa4c93630e2474040f15f0",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1760,
+      866
+    ]
+  },
+  "wild-14": {
+    "sha256": "df1e2a4ec318c1bab7a1f49647826d43b4a90d540b197d89d37e11915c4fe8ad",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1694,
+      818
+    ]
+  },
+  "wild-15": {
+    "sha256": "904cafae35d86b4033c216a7a1f610fc70741ce781176655eadc22ab641fba0b",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1740,
+      810
+    ]
+  },
+  "wild-16": {
+    "sha256": "2b4b55c26213e6e85455035cd4bd2c72cdc92ae55af8863ffb435813bec44a2e",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1717,
+      728
+    ]
+  },
+  "wild-17": {
+    "sha256": "af61929b573d47112aa9a8de2a12c45c032853cba87e6caa8820c96af07ee596",
+    "original": [
+      2172,
+      724
+    ],
+    "sprite": [
+      1840,
+      708
+    ]
+  },
+  "wild-18": {
+    "sha256": "61fafe67d76314aa69caeaa058bf15df89efff5862f7714e65f51741003187fe",
+    "original": [
+      2172,
+      724
+    ],
+    "sprite": [
+      1832,
+      705
+    ]
+  },
+  "wild-19": {
+    "sha256": "60992194149794efe49954dd409305e74fac856abd4dcf448db6b4e409b31726",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1766,
+      755
+    ]
+  },
+  "wild-20": {
+    "sha256": "4685d60ee49bfb8d09ba741d06ef9236e391e30bcd1349ce87ba2c553720d631",
+    "original": [
+      1774,
+      887
+    ],
+    "sprite": [
+      1770,
+      848
+    ]
+  }
+}

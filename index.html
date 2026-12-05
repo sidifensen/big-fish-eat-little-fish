@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c2e34">
+  <meta name="description" content="选一尾礁鱼，在浅海捕食、冲刺，长到 20 级。单人、同屏或和同一 Wi-Fi 下的朋友一起游。">
+  <meta name="page-type" content="software"><meta name="site-kind" content="gaming">
+  <title>深蓝共游 · 大鱼吃小鱼</title>
+  <link rel="icon" href="assets/specimens/starter-01.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="menu-open">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
+    <symbol id="i-tide" viewBox="0 0 36 24"><path d="M2 8c6 5 10 5 16 0s10-5 16 0M2 15c6 5 10 5 16 0s10-5 16 0"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1 9 1 3-2 6-2.2 9-1v13c-3-1.3-6-1.1-9 1-3-2.1-6-2.3-9-1zM12 6.5v13"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-14 7 7-7 7"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  </defs></svg>
+
+  <div id="stage" class="stage"><canvas id="ocean" tabindex="-1" aria-label="游戏海域；用方向键、WASD 或按住鼠标游动"></canvas></div>
+  <div id="hud" class="hud" aria-label="游戏状态">
+    <header class="dive-rail">
+      <div class="dive-place"><svg class="icon tide-icon" aria-hidden="true"><use href="#i-tide"/></svg><span id="zoneName">浅海珊瑚区</span></div>
+      <div class="crew-vitals">
+        <section id="p1Hud" class="player-hud p1" aria-label="玩家一状态">
+          <div class="vital-heading"><b id="p1HudLabel">你</b><strong id="p1Level">Lv.1</strong><span class="health" id="p1Health"></span><span id="p1Dash" class="dash-state"></span><span id="p1Combo" class="combo"></span></div>
+          <div class="progress-track" aria-label="成长进度"><i id="p1Progress"></i></div>
+          <div class="rail-stats"><span>得分 <b id="p1Score">0</b></span><span>体型 <b id="p1Size">0</b></span><span>吞食 <b id="p1Eaten">0</b></span></div>
+        </section>
+        <section id="p2Hud" class="player-hud p2" aria-label="玩家二状态" data-duo hidden>
+          <div class="vital-heading"><b>P2</b><strong id="p2Level">Lv.1</strong><span class="health" id="p2Health"></span><span id="p2Dash" class="dash-state"></span><span id="p2Combo" class="combo"></span></div>
+          <div class="progress-track" aria-label="成长进度"><i id="p2Progress"></i></div>
+          <div class="rail-stats"><span>得分 <b id="p2Score">0</b></span><span>体型 <b id="p2Size">0</b></span><span>吞食 <b id="p2Eaten">0</b></span></div>
+        </section>
+      </div>
+      <div class="telemetry"><span id="modeTitle">经典生存</span><small id="liveText"></small><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><strong id="timer">00:00</strong></div>
+      <button id="pauseBtn" class="pause-btn" type="button" aria-label="暂停游戏" title="暂停游戏 (Esc)"><svg class="icon"><use href="#i-pause"/></svg></button>
+    </header>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="controlHint" class="control-hint"></div>
+    <div id="touchControls" class="touch-controls">
+      <div class="touch-pad p1"><div class="stick" data-seat="0" role="group" aria-label="玩家一方向摇杆"><div class="stick-ring" aria-hidden="true"><i class="stick-cap"></i></div></div><button type="button" class="dash-button" data-seat="0" aria-label="玩家一冲刺"><svg class="icon"><use href="#i-dash"/></svg><span>冲刺</span></button></div>
+      <div class="touch-pad p2" data-duo hidden><div class="stick" data-seat="1" role="group" aria-label="玩家二方向摇杆"><div class="stick-ring" aria-hidden="true"><i class="stick-cap"></i></div></div><button type="button" class="dash-button" data-seat="1" aria-label="玩家二冲刺"><svg class="icon"><use href="#i-dash"/></svg><span>冲刺</span></button></div>
+    </div>
+  </div>
+
+  <main id="menu" class="menu-overlay" aria-label="游戏设置">
+    <a class="skip-link" href="#setupTitle">跳至出发准备</a>
+    <div class="menu-shell">
+      <section class="menu-hero" aria-labelledby="heroTitle" data-enter>
+        <header class="hero-mast"><span class="wordmark"><svg class="icon tide-icon" aria-hidden="true"><use href="#i-tide"/></svg>深蓝共游</span><span class="mast-en" lang="en">REEF ALMANAC</span></header>
+        <div class="hero-title"><h1 id="heroTitle">大鱼吃小鱼</h1><p>吃掉小鱼，长成这片海里最大的鱼。</p></div>
+        <div class="specimen-stage" aria-hidden="true">
+          <svg class="plate-rings" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke="currentColor"><circle cx="305" cy="150" r="120" stroke-dasharray="120 9 18 12 36 52"/><circle cx="305" cy="150" r="129" stroke-dasharray="1 12"/><path d="M83 150h9m-4.5-4.5v9m415-4.5h9m-4.5-4.5v9"/></g></svg>
+          <img id="heroFish1" class="hero-fish" src="assets/specimens/starter-01.webp" alt=""><img id="heroFish2" src="assets/specimens/starter-02.webp" alt="" data-duo hidden>
+        </div>
+        <div class="plate-caption"><span>图版 <b id="plateNumber">01</b> / 10</span><i></i><strong id="plateName">朱红狮子鱼</strong></div>
+      </section>
+      <section class="setup" aria-labelledby="setupTitle">
+        <header class="setup-heading"><h2 id="setupTitle" tabindex="-1">出发准备</h2><button id="menuHelpBtn" class="text-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>玩法手册</button></header>
+        <div class="setup-block"><h3 id="playTypeLabel">游玩方式</h3><div class="segmented connection" role="group" aria-labelledby="playTypeLabel">
+          <button id="soloTab" class="active" type="button" aria-pressed="true">单人</button><button id="localTab" type="button" aria-pressed="false">双人同屏</button><button id="lanTab" type="button" aria-pressed="false">局域网</button><button id="internetTab" type="button" aria-pressed="false">互联网联机</button>
+        </div></div>
+        <div id="lanSetup" class="lan-setup" hidden>
+          <div class="lan-join" id="lanJoin"><button id="createRoomBtn" class="action-btn" type="button">创建房间</button><label class="sr-only" for="roomCode">六位房间码</label><input id="roomCode" type="text" placeholder="6 位房间码" maxlength="6" autocomplete="off" spellcheck="false"><button id="joinRoomBtn" class="action-btn" type="button">加入</button></div>
+          <div id="lanRoom" class="lan-room" hidden><strong id="roomBadge"></strong><button id="copyInviteBtn" class="text-btn" type="button">复制邀请</button><button id="leaveRoomBtn" class="text-btn" type="button">离开</button></div>
+          <p id="lanStatus" role="status"></p><p id="lanLauncherHelp" hidden>首次在 Windows 电脑开房，请先双击游戏文件夹里的 <b>Setup Web LAN.vbs</b>。</p><p id="lanAddress" hidden></p>
+        </div>
+        <div class="setup-block"><h3 id="gameModeLabel">游戏模式</h3><div class="segmented modes" id="modeSelect" role="group" aria-labelledby="gameModeLabel">
+          <button class="active" data-mode="classic" type="button">经典生存</button><button data-mode="timed" type="button">计时挑战</button><button data-mode="roguelike" type="button">进化三选一</button><button data-mode="random" type="button">随机异变</button>
+          <button data-mode="salvage" type="button">沉珠打捞</button><button data-mode="famine" type="button">饥潮远征</button>
+        </div><p class="mode-description" id="modeDescription"></p></div>
+        <div class="setup-block relation-block" data-duo hidden><h3 id="relationLabel">双人关系</h3><div class="segmented" id="relationSelect" role="group" aria-labelledby="relationLabel"><button class="active" data-relation="coop" type="button">合作</button><button data-relation="versus" type="button">对战</button></div></div>
+        <div class="select-grid">
+          <div class="roster-heading"><h3>选择你的鱼</h3><div class="seat-tabs" id="seatTabs" role="group" aria-label="选择为哪位玩家挑鱼" data-duo hidden><button type="button" data-seat-tab="0" aria-pressed="true">P1</button><button type="button" data-seat-tab="1" aria-pressed="false">P2</button></div></div>
+          <section class="fish-select p1"><div id="p1FishOptions" class="fish-options" role="group" aria-label="玩家一的十种开局鱼"></div><div class="select-title"><span id="p1SetupLabel" class="player-badge">你</span><div><h3>朱红狮子鱼</h3><p></p></div></div></section>
+          <section class="fish-select p2" hidden><div id="p2FishOptions" class="fish-options" role="group" aria-label="玩家二的十种开局鱼"></div><div class="select-title"><span class="player-badge">P2</span><div><h3>橘带小丑鱼</h3><p></p></div></div></section>
+        </div>
+        <div class="setup-block gear-row"><label for="gearSelect" id="gearLabel">随身装备</label><select id="gearSelect" aria-describedby="gearDescription"></select><p class="mode-description" id="gearDescription"></p></div>
+        <button id="startBtn" class="start-btn" type="button" disabled><span>加载鱼群…</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+      </section>
+    </div>
+  </main>
+
+  <section id="pauseOverlay" class="overlay modal-overlay" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+    <h2 id="pauseTitle">游戏暂停</h2>
+    <div class="utility-row"><button id="statsBtn" class="text-btn" aria-expanded="false" aria-controls="evolutionPanel" type="button">海域记录</button><button id="pauseHelpBtn" class="text-btn" type="button">玩法手册</button><button id="soundBtn" class="text-btn" aria-pressed="true" type="button">音效：开</button><button id="fullscreenBtn" class="text-btn" type="button">全屏</button></div>
+    <section id="evolutionPanel" class="logbook" aria-label="海域记录" hidden>
+      <div class="stat-line"><b id="p1StatsLabel">你</b><strong id="p1Name"></strong><span id="p1Stage"></span></div>
+      <div class="stat-line" data-duo hidden><b>P2</b><strong id="p2Name"></strong><span id="p2Stage"></span></div><p id="eventText"></p>
+    </section>
+    <div class="modal-actions"><button id="resumeBtn" class="action-btn solid" type="button">继续游戏</button><button id="pauseMenuBtn" class="action-btn" type="button">结算本局</button></div>
+  </div></section>
+  <section id="upgradeOverlay" class="overlay modal-overlay" hidden><div class="modal upgrade-shell" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle"><h2 id="upgradeTitle">选择强化</h2><p id="upgradeSubtitle"></p><div id="upgradeCards" class="upgrade-cards"></div></div></section>
+  <section id="resultOverlay" class="overlay modal-overlay" hidden><div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <h2 id="resultTitle">本局结算</h2><p id="resultSubtitle"></p><div class="result-grid">
+      <div class="result-cell p1"><span id="p1ResultLabel">总分</span><strong id="r1Score">0</strong><small id="r1Detail"></small></div><div class="result-cell p2" data-duo hidden><span>P2 总分</span><strong id="r2Score">0</strong><small id="r2Detail"></small></div>
+      <div class="result-cell"><span>游玩时长</span><strong id="rTime">00:00</strong><small id="rMode"></small></div><div class="result-cell"><span>最高连击</span><strong id="rCombo">0</strong><small id="rMvp"></small></div></div>
+    <div class="modal-actions"><button id="restartBtn" class="action-btn solid" type="button">再来一局</button><button id="continueBtn" class="action-btn" type="button">继续本局</button><button id="resultMenuBtn" class="action-btn" type="button">重新选鱼</button></div>
+  </div></section>
+  <section id="helpOverlay" class="overlay modal-overlay help-overlay" hidden><div class="modal help-modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">玩法手册</h2>
+    <div class="feeding-key"><span><i class="prey-sign">+</i>可以吃</span><span><i class="neutral-sign">−</i>势均力敌</span><span><i class="danger-sign">!</i>要躲开</span></div>
+    <dl class="help-list"><dt>捕食</dt><dd>游到猎物身边就会自动吞食。靠近时看鱼旁的标记；同屏时，P1、P2 各看自己的。吃小鱼积累成长，最高 20 级。</dd><dt>单人</dt><dd>方向键或 WASD 游动，也可以按住鼠标左键游向指针。空格或 Shift 冲刺，冲刺时短暂无敌。</dd><dt>双人同屏</dt><dd>P1 用方向键和空格，P2 用 WASD 和 Shift。合作不互伤；对战中，明显更大的玩家可以吞食对手。</dd><dt>触屏</dt><dd>在画面左侧中下方按住拖动即可转向，松手停游。另一指点右侧「冲刺」。双人同屏时，两位玩家各自从靠外的一侧拖动，用靠中间的按钮冲刺。</dd><dt>局域网</dt><dd>连上同一 Wi-Fi，打开房主的邀请链接并加入房间。各自用单人操作，房主负责开局。</dd><dt>互联网联机</dt><dd>房主选择「互联网联机」，复制邀请链接发给朋友。朋友打开链接后会自动加入，房主即可开始。</dd><dt>本局数据</dt><dd>顶栏实时显示得分、体型和吞食数。按 Esc 或点暂停键可查看海域记录，或调整音效与全屏设置。</dd></dl>
+    <div class="modal-actions"><button id="closeHelpBtn" class="action-btn solid" type="button">返回</button></div>
+  </div></section>
+  <script src="catalog.js"></script><script src="gear.js"></script><script src="audio.js"></script><script src="lan.js"></script><script src="controls.js"></script><script src="game.js"></script>
+</body>
+</html>
