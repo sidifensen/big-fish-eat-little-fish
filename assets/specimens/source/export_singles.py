@@ -62,7 +62,9 @@ def main():
         draw.text((left + 8, top + 110), name, fill='#f7efcf')
     assert len({entry['sha256'] for entry in manifest.values()}) == len(NAMES)
     (SOURCE / 'singles' / 'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
-    board.save(SOURCE.parents[2] / 'qa' / 'specimens-contact.webp', quality=94)
+    review_dir = SOURCE.parents[2] / 'qa'
+    review_dir.mkdir(exist_ok=True)
+    board.save(review_dir / 'specimens-contact.webp', quality=94)
 
 
 if __name__ == '__main__':

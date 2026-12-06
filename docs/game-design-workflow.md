@@ -37,7 +37,7 @@
 1. `catalog.js` 是鱼名、图片路径、成长数值与捕食关系的依据，网页与房间服务都读这张表。按 [鱼类原画与提示词](../assets/specimens/source/art-direction.md) 导出替换图片后，运行 `python tools/check-fish-silhouettes.py`（需要 Pillow），检查不同屏幕下的可见长、宽和面积。若换了鱼形，`--calibrate` 可重新计算尺寸系数。
 2. `node tools/check-fish-rules.js` 检查 20 级边界、强化、猎物供给和成长节奏。模拟的「每几秒吃到一条」是输入假设，不是真人通关时间。
 3. `python qa_game.py --screenshots qa/current` 检查实际输入、三种碰撞结果、满级、暂停和双浏览器联机。可以用 `PLAYWRIGHT_CHROMIUM_EXECUTABLE` 指向已安装的 Chromium。
-4. `python tools/package-game.py` 更新根目录的离线包。它只打包运行文件和图鉴中引用的鱼图，不包含生成母图、历史设计稿或测试截图。
+4. `python tools/package-game.py` 更新根目录的离线包，打包运行文件、图鉴中引用的鱼图和带预览图的 README。
 
 ## 成长节奏复测
 

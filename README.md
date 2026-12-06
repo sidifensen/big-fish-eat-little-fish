@@ -1,6 +1,16 @@
 # 深蓝共游 · 大鱼吃小鱼
 
-打开 `index.html`，从十种礁鱼里挑一条，点「开始游戏」。每条鱼都从 1 级起游，长到 20 级，就能吞下深蓝巨齿鲨。单人和双人同屏无需联网，也不需要安装 Node.js。
+《深蓝共游》是一款 2D 浏览器捕食游戏。你可以从十种礁鱼中选一条，从 1 级开始捕食、躲避大鱼，成长到 20 级后挑战深蓝巨齿鲨。游戏支持单人游玩、双人同屏合作或对战，以及双人联机。
+
+![深蓝共游的选鱼与开局菜单](docs/game-preview.png)
+
+## 快速开始
+
+1. 克隆仓库，或从 GitHub 仓库的「Code → Download ZIP」下载并解压。
+2. 用浏览器打开项目根目录的 `index.html`。
+3. 选择游玩方式、游戏模式、鱼和装备，点击「开始游戏」。
+
+单人和双人同屏可以离线玩，无需安装 Node.js 或运行构建命令。开联机房间请看下方对应的联网步骤。
 
 ## 先看鱼，再决定追不追
 
@@ -52,7 +62,32 @@ Windows 也可以先双击 `Setup Web LAN.vbs` 注册启动器，之后从离线
 
 ## 和不同网络的朋友玩
 
-1. 互联网房间默认使用 cpolar 中国节点。房主电脑需要 Node.js 18 或以上版本和 cpolar。先在 [cpolar 控制台](https://dashboard.cpolar.com/) 取得自己的认证令牌，再用本机客户端执行一次 `cpolar authtoken 你的令牌`。朋友只需浏览器。[cpolar 官方文档](https://www.cpolar.com/docs)
-2. 双击 `Start LAN.cmd`，用浏览器打开窗口里显示的 localhost 地址。也可以先运行一次 `Setup Web LAN.vbs`，以后直接从 `index.html` 启动。
+1. 互联网房间默认使用 cpolar 中国节点。房主需要 Node.js 18 或以上版本和已配置认证令牌的 cpolar。Windows 可以运行 `Setup Internet Room.cmd` 完成令牌配置，也可以在本机执行 `cpolar authtoken 你的令牌`。朋友只需浏览器。[cpolar 控制台](https://dashboard.cpolar.com/) · [cpolar 官方文档](https://www.cpolar.com/docs)
+2. Windows 双击 `Start LAN.cmd`，其他系统运行 `node server.js`，然后用浏览器打开服务窗口显示的本机地址。
 3. 在「游玩方式」点击「互联网联机」。等房间建好后，复制邀请链接发给朋友。朋友用手机或电脑浏览器打开链接即可加入，两人选好鱼后由房主开始。
 4. 游玩期间保持房主页和游戏服务窗口开启。房主离开房间后，本次邀请链接失效。下次开房时请分享新的链接。
+
+## 技术栈
+
+| 部分 | 技术与用途 |
+| --- | --- |
+| 页面与交互 | 原生 HTML、CSS 和 JavaScript。菜单与状态栏使用 DOM，响应式布局适配桌面和手机。`controls.js` 处理键盘、鼠标和触屏输入。 |
+| 游戏循环 | `game.js` 用 Canvas 2D 绘制海域、鱼群和特效，通过 `requestAnimationFrame` 驱动每帧更新。捕食、成长和鱼类数据由 `catalog.js` 提供，装备配置在 `gear.js`。 |
+| 音效 | `audio.js` 通过 Web Audio API 在浏览器中实时合成音效，用 `localStorage` 记住静音设置。 |
+| 房间服务 | `server.js` 使用 Node.js 内置 HTTP 模块提供游戏页面与房间接口，房间状态保存在内存中。房主浏览器运行游戏模拟，服务端转发来客输入和房主的状态快照。 |
+| 联机通信 | 局域网使用 HTTP 请求发送指令，服务端通过 SSE 推送事件。公网房间在支持时使用 WebSocket，失败后回退到 HTTP 长轮询。服务端所需的 `ws` 随项目附带，启动时无需运行 `npm install`。 |
+| 公网入口 | `tunnel.js` 调用 cpolar 把临时邀请地址转发到房主的本地服务，也支持通过 `DEEPBLUE_TUNNEL_PROVIDER=cloudflare` 选择 `cloudflared`。 |
+| 素材和工具 | 游戏加载 WebP 海域与鱼类贴图。美术导出脚本使用 Python、Pillow、NumPy 和 OpenCV。浏览器回归使用 Python Playwright 和 Chromium。 |
+
+## 本地验证
+
+规则检查与浏览器回归需要 Node.js 18+，后者还需要 Python 和 Playwright。
+
+```sh
+node tools/check-fish-rules.js
+python -m pip install playwright
+python -m playwright install chromium
+python qa_game.py
+```
+
+浏览器回归涵盖桌面、触屏、局域网联机和目标模式。需要保存截图时运行 `python qa_game.py --screenshots qa/current`。需要生成离线 ZIP 时运行 `python tools/package-game.py`。

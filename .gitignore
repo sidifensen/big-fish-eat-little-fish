@@ -1,2 +1,11 @@
 /深蓝共游-双人增强版.zip
 /深蓝共游-双人增强版.zip.part
+/qa/current/
+/qa/specimens-contact.webp
+__pycache__/
+*.py[cod]
+/.venv/
+/node_modules/
+/.env
+/.env.*
+!/.env.example

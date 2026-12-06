@@ -14,7 +14,7 @@ def package():
     result = subprocess.run(["node", "-e", query], cwd=ROOT, capture_output=True, text=True, check=True)
     ws_files = ["vendor/ws/index.js", "vendor/ws/LICENSE", "vendor/ws/package.json",
                 *(file.relative_to(ROOT).as_posix() for file in sorted((ROOT / "vendor/ws/lib").glob("*.js")))]
-    paths = [*SHELL, "Setup Internet Room.cmd", "gear.js", "tunnel.js", *ws_files, *json.loads(result.stdout)]
+    paths = [*SHELL, "docs/game-preview.png", "Setup Internet Room.cmd", "gear.js", "tunnel.js", *ws_files, *json.loads(result.stdout)]
     if len(paths) != len(set(paths)) or not all((ROOT / path).is_file() for path in paths):
         raise ValueError("有重复或缺失的游戏文件，保留上一版离线包。")
     pending = ARCHIVE.with_suffix(".zip.part")
